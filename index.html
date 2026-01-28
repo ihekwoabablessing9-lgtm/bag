@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Luxury Bag Company</title>
+
+  <!-- ===== CSS STYLE ===== -->
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      background: #f8f6f3;
+      color: #333;
+    }
+
+    header {
+      background: #1f1f1f;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: url("https://images.unsplash.com/photo-1548036328-c9fa89d128fa") center/cover no-repeat;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .hero h2 {
+      background: rgba(0,0,0,0.6);
+      padding: 15px 25px;
+      border-radius: 6px;
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .card h3 {
+      margin: 10px 0 5px;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #8b5e3c;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      background: #1f1f1f;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #444;
+    }
+
+    .cart {
+      margin-top: 40px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .cart h2 {
+      margin-top: 0;
+    }
+
+    footer {
+      background: #1f1f1f;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>Blessy Bags</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Shop</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <h2>Crafted With Elegance & Style</h2>
+  </section>
+
+  <!-- ===== PRODUCTS ===== -->
+  <div class="container">
+    <h2>Our Collection</h2>
+
+    <div class="products" id="productList"></div>
+
+    <!-- ===== CART ===== -->
+    <div class="cart">
+      <h2>Shopping Cart</h2>
+      <ul id="cartItems"></ul>
+      <p><strong>Total:</strong> ₦<span id="total">0</span></p>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    © 2026 Blessy Bags. All Rights Reserved.
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // Product data (can be replaced with API later)
+    const products = [
+      { name: "Leather Handbag", price: 25000, img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3" },
+      { name: "Office Tote Bag", price: 18000, img: "https://images.unsplash.com/photo-1593032465175-481ac7f40198" },
+      { name: "Travel Duffel Bag", price: 32000, img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" },
+      { name: "Mini Crossbody Bag", price: 15000, img: "https://images.unsplash.com/photo-1618354691373-6e96f8bafddb" }
+    ];
+
+    let total = 0;
+
+    const productList = document.getElementById("productList");
+    const cartItems = document.getElementById("cartItems");
+    const totalEl = document.getElementById("total");
+
+    // Display products
+    products.forEach(product => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      card.innerHTML = `
+        <img src="${product.img}">
+        <h3>${product.name}</h3>
+        <p class="price">₦${product.price}</p>
+        <button onclick="addToCart(${product.price}, '${product.name}')">Add to Cart</button>
+      `;
+
+      productList.appendChild(card);
+    });
+
+    // Add to cart function
+    function addToCart(price, name) {
+      const item = document.createElement("li");
+      item.textContent = `${name} - ₦${price}`;
+      cartItems.appendChild(item);
+
+      total += price;
+      totalEl.textContent = total;
+    }
+  </script>
+
+</body>
+</html>
